@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HousingSwap - Welcome</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">🏠 HousingSwap</a>
+  </header>
+  <main class="container" style="max-width: 500px; text-align: center; margin-top: 10vh;">
+    <div class="card">
+      <h1 style="margin-bottom: 0.5rem;">Find your next home</h1>
+      <p style="color: var(--secondary); margin-bottom: 2rem;">The leanest way to exchange your tenancy with others.</p>
+      
+      <form onsubmit="event.preventDefault(); window.location.href='dashboard.html'">
+        <div class="form-group" style="text-align: left;">
+          <label>Email Address</label>
+          <input type="email" placeholder="alex@example.com" required>
+        </div>
+        <div class="form-group" style="text-align: left;">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+      </form>
+      
+      <div style="margin-top: 1.5rem; font-size: 0.85rem;">
+        <p>Don't have an account? <a href="#" style="color: var(--primary);">Create one</a></p>
+      </div>
+    </div>
+    
+    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+      <div style="font-size: 0.8rem; color: var(--secondary);">
+        <strong>1.2k</strong> Active Swaps
+      </div>
+      <div style="font-size: 0.8rem; color: var(--secondary);">
+        <strong>450</strong> Chain Matches
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

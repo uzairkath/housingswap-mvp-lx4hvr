@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | HousingSwap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="dashboard.html" class="logo">🏠 HousingSwap</a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Find Matches</a>
+      <a href="requests.html">Requests</a>
+      <a href="messages.html">Messages</a>
+      <a href="profile-setup.html">My Listing</a>
+    </nav>
+  </header>
+  <main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h1>Welcome back, Alex!</h1>
+      <a href="browse.html" class="btn btn-primary">Find New Matches</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Top Matches</h3>
+        <div id="top-matches-list"></div>
+        <a href="browse.html" style="display: block; margin-top: 1rem; font-size: 0.85rem; color: var(--primary);">View all potential matches &rarr;</a>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Active Requests</h3>
+        <div id="active-requests"></div>
+        <a href="requests.html" style="display: block; margin-top: 1rem; font-size: 0.85rem; color: var(--primary);">Manage requests &rarr;</a>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Unread Messages</h3>
+        <div id="recent-messages"></div>
+        <a href="messages.html" style="display: block; margin-top: 1rem; font-size: 0.85rem; color: var(--primary);">Go to inbox &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const data = initData();
+    
+    // Render Top Matches
+    const matchesDiv = document.getElementById('top-matches-list');
+    MOCK_PROPERTIES.slice(0, 2).forEach(p => {
+      matchesDiv.innerHTML += `
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+          <img src="${p.image}" style="width: 50px; height: 50px; border-radius: 4px; object-fit: cover;">
+          <div>
+            <div style="font-weight: 600; font-size: 0.9rem;">${p.location}</div>
+            <div style="font-size: 0.8rem; color: var(--secondary);">$${p.rent}/mo • ${p.score}% match</div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Render Active Requests
+    const reqDiv = document.getElementById('active-requests');
+    data.requests.forEach(r => {
+      const prop = MOCK_PROPERTIES.find(p => p.id === r.propertyId);
+      reqDiv.innerHTML += `
+        <div style="margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.9rem; font-weight: 500;">Swap with ${prop.user}</span>
+            <span class="badge badge-warning">${r.status}</span>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--secondary);">Last updated: ${r.date}</div>
+        </div>
+      `;
+    });
+
+    // Render Messages
+    const msgDiv = document.getElementById('recent-messages');
+    data.messages.forEach(m => {
+      msgDiv.innerHTML += `
+        <div style="background: var(--bg); padding: 0.75rem; border-radius: 4px; margin-bottom: 0.5rem;">
+          <div style="font-weight: 600; font-size: 0.85rem;">${m.sender}</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${m.content}</div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

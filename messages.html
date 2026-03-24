@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Messaging | HousingSwap</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: calc(100vh - 140px);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: white;
+    }
+    .sidebar { border-right: 1px solid var(--border); overflow-y: auto; }
+    .chat-area { display: flex; flex-direction: column; }
+    .chat-header { padding: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .messages-list { flex: 1; padding: 1.5rem; overflow-y: auto; background: #fdfdfd; }
+    .message-bubble {
+      max-width: 70%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .received {
+      background: var(--bg);
+      align-self: flex-start;
+    }
+    .sent {
+      background: var(--primary);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+    .chat-input { padding: 1rem; border-top: 1px solid var(--border); display: flex; gap: 1rem; }
+    .thread-item { padding: 1rem; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .thread-item.active { background: #eff6ff; border-left: 4px solid var(--primary); }
+    .status-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="dashboard.html" class="logo">🏠 HousingSwap</a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="messages.html">Messages</a>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="chat-layout">
+      <div class="sidebar">
+        <div class="thread-item active">
+          <div style="font-weight: 600;">Elena W.</div>
+          <div style="font-size: 0.8rem; color: var(--secondary); text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">Hey! I saw your Brooklyn place...</div>
+        </div>
+        <div class="thread-item" style="opacity: 0.5;">
+          <div style="font-weight: 600;">Mike R. (Locked)</div>
+          <div style="font-size: 0.8rem; color: var(--secondary);">Accept request to chat</div>
+        </div>
+      </div>
+      <div class="chat-area">
+        <div class="chat-header">
+          <div>
+            <span class="status-indicator"></span>
+            <strong>Elena W.</strong>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--secondary);">Last active: 5m ago</span>
+        </div>
+        <div class="messages-list" id="chat-box">
+          <div class="message-bubble received">
+            Hey! I saw your Brooklyn place. Are you interested in my Manhattan condo?
+          </div>
+          <div class="message-bubble sent">
+            Yes, definitely! The location looks perfect. Is it near the L train?
+            <div style="font-size: 0.6rem; text-align: right; margin-top: 4px;">Read 11:02 AM</div>
+          </div>
+          <div class="message-bubble received">
+            It's a 5-minute walk. Very convenient. Would you like to schedule a viewing?
+          </div>
+        </div>
+        <form class="chat-input" onsubmit="event.preventDefault(); sendMessage();">
+          <input type="text" id="msg-input" placeholder="Type a message...">
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('msg-input');
+      if(!input.value) return;
+      
+      const chatBox = document.getElementById('chat-box');
+      const newMsg = document.createElement('div');
+      newMsg.className = 'message-bubble sent';
+      newMsg.textContent = input.value;
+      chatBox.appendChild(newMsg);
+      
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Swap Comparison | HousingSwap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="dashboard.html" class="logo">🏠 HousingSwap</a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Find Matches</a>
+    </nav>
+  </header>
+  <main class="container">
+    <a href="browse.html" style="text-decoration: none; color: var(--secondary); font-size: 0.9rem;">&larr; Back to browse</a>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0;">
+      <h1>Property Comparison</h1>
+      <div class="score-pill" style="font-size: 1.2rem; padding: 0.5rem 1rem;">92% Compatibility Score</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <!-- Your Property -->
+      <div class="card">
+        <div class="badge badge-success" style="margin-bottom: 1rem;">Your Listing</div>
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400" style="width:100%; height:250px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h2 id="my-loc">Brooklyn, NY</h2>
+        <p id="my-rent" style="font-size: 1.25rem; font-weight: 700; color: var(--primary);">$2,300/mo</p>
+        <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div><label>Type</label><p>Apartment</p></div>
+          <div><label>Rooms</label><p>2 Bedrooms</p></div>
+        </div>
+      </div>
+
+      <!-- Match Property -->
+      <div class="card" id="match-card">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <div class="card" style="text-align: center; padding: 3rem;">
+      <h3>Start a Housing Swap?</h3>
+      <p style="color: var(--secondary); margin-bottom: 1.5rem;">Sending a request will allow the other user to view your property details. Once accepted, a secure chat will open.</p>
+      <button class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;" onclick="initiateSwap()">Send Swap Request</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const propertyId = getParam('id') || 3;
+    const match = MOCK_PROPERTIES.find(p => p.id == propertyId);
+    
+    const container = document.getElementById('match-card');
+    container.innerHTML = `
+      <div class="badge badge-info" style="margin-bottom: 1rem;">${match.user}'s Listing</div>
+      <img src="${match.image}" style="width:100%; height:250px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+      <h2>${match.location}</h2>
+      <p style="font-size: 1.25rem; font-weight: 700; color: var(--primary);">$${match.rent}/mo</p>
+      <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border);">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div><label>Type</label><p>${match.type}</p></div>
+        <div><label>Rooms</label><p>${match.rooms} Bedrooms</p></div>
+      </div>
+    `;
+
+    function initiateSwap() {
+      alert("Request sent! Redirecting to tracking page...");
+      window.location.href = "requests.html";
+    }
+  </script>
+</body>
+</html>

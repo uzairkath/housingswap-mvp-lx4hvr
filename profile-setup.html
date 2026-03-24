@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Property Listing | HousingSwap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="dashboard.html" class="logo">🏠 HousingSwap</a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile-setup.html">My Listing</a>
+    </nav>
+  </header>
+  <main class="container" style="max-width: 800px;">
+    <div class="card">
+      <h1>Property Details</h1>
+      <p style="color: var(--secondary); margin-bottom: 2rem;">Provide information about your current home and what you are looking for.</p>
+      
+      <form onsubmit="event.preventDefault(); alert('Profile Updated!'); window.location.href='dashboard.html'">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" value="Brooklyn, NY">
+          </div>
+          <div class="form-group">
+            <label>Monthly Rent ($)</label>
+            <input type="number" value="2300">
+          </div>
+          <div class="form-group">
+            <label>Property Type</label>
+            <select>
+              <option selected>Apartment</option>
+              <option>Studio</option>
+              <option>Condo</option>
+              <option>House</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rooms</label>
+            <input type="number" value="2">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label>Photos</label>
+          <div style="border: 2px dashed var(--border); padding: 2rem; text-align: center; border-radius: var(--radius);">
+            <p style="color: var(--secondary);">Drag and drop or click to upload</p>
+            <p style="font-size: 0.75rem; color: #94A3B8;">3 images already uploaded</p>
+          </div>
+        </div>
+
+        <h2 style="margin: 2rem 0 1rem;">Preferences</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label>Desired Location</label>
+            <input type="text" value="Manhattan, NY">
+          </div>
+          <div class="form-group">
+            <label>Target Rent (Up to)</label>
+            <input type="number" value="3000">
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+          <button type="button" class="btn btn-outline">Preview Listing</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

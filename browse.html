@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browse Matches | HousingSwap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="dashboard.html" class="logo">🏠 HousingSwap</a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Find Matches</a>
+      <a href="requests.html">Requests</a>
+      <a href="messages.html">Messages</a>
+    </nav>
+  </header>
+  <main class="container" style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem;">
+    <aside>
+      <div class="card">
+        <h3 style="margin-bottom: 1.5rem;">Filters</h3>
+        <div class="form-group">
+          <label>Desired Location</label>
+          <input type="text" placeholder="e.g. Manhattan" value="Manhattan, NY">
+        </div>
+        <div class="form-group">
+          <label>Max Rent</label>
+          <input type="number" placeholder="$3000" value="3000">
+        </div>
+        <div class="form-group">
+          <label>Rooms</label>
+          <select>
+            <option>1+</option>
+            <option selected>2+</option>
+            <option>3+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" checked style="width: auto;"> Bidirectional Only
+          </label>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="renderListings()">Apply Filters</button>
+      </div>
+    </aside>
+
+    <section>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2>Available Matches</h2>
+        <span style="color: var(--secondary); font-size: 0.9rem;">Showing 4 results</span>
+      </div>
+      
+      <div class="grid" id="listings-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function renderListings() {
+      const grid = document.getElementById('listings-grid');
+      grid.innerHTML = '';
+      
+      MOCK_PROPERTIES.forEach(p => {
+        grid.innerHTML += `
+          <div class="card property-card">
+            <img src="${p.image}" alt="property">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+              <span class="badge badge-info">${p.type}</span>
+              <span class="score-pill">${p.score}% Compatibility</span>
+            </div>
+            <h3 style="margin-bottom: 0.25rem;">${p.location}</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">$${p.rent}/month • ${p.rooms} Rooms</p>
+            
+            ${p.chain ? '<div style="color: var(--warning); font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem;">⛓️ PART OF A CHAIN MATCH</div>' : ''}
+            
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="match-details.html?id=${p.id}" class="btn btn-outline" style="flex: 1;">View Details</a>
+              <button class="btn btn-primary" onclick="alert('Request Sent to ${p.user}!')">Swap</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+    
+    renderListings();
+  </script>
+</body>
+</html>
